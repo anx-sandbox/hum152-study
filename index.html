@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1120">
+<title>تاريخ الحوسبة · HUM152 — بنك الأسئلة والميد ترم</title>
+<style>
+:root{
+--bg:#0a1120;--bg2:#0d1626;--card:#111c2e;--card2:#0c1524;--line:#1f2f47;
+--txt:#e9effa;--mut:#93a6c2;--acc:#5aa9ff;--gold:#f0b64c;--ok:#35d39a;
+--okbg:rgba(53,211,154,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);
+font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+font-size:17px;line-height:1.7;padding:0 0 46px}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+.en{font-family:"Segoe UI",Roboto,-apple-system,"Helvetica Neue",Arial,sans-serif;unicode-bidi:isolate}
+.topbar{position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;
+background:rgba(10,17,32,.94);border-bottom:1px solid var(--line);padding:8px 12px;
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ttl{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mut);white-space:nowrap}
+.selwrap{flex:1;position:relative;display:flex}
+.selwrap:after{content:"▾";position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none;font-size:12px}
+select{flex:1;width:100%;appearance:none;-webkit-appearance:none;background:#152238;color:var(--txt);
+border:1px solid var(--line);border-radius:11px;padding:10px 34px 10px 12px;font:inherit;font-size:14.5px;min-height:44px}
+.count{font-size:12.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums;
+border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.count b{color:var(--ok)}
+.hero{padding:26px 0 6px;text-align:center}
+.hero .course{font-size:12.5px;letter-spacing:2px;color:var(--acc);font-weight:700}
+.hero h1{margin:6px 0 2px;font-size:29px;line-height:1.3}
+.hero .h1en{font-size:14.5px;color:var(--mut);direction:ltr;text-align:center}
+.hero p.sub{margin:10px auto 0;max-width:520px;color:var(--mut);font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:7px 6px;min-width:0}
+.stat b{display:block;font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat i{display:block;font-style:normal;font-size:10.5px;color:var(--mut);margin-top:2px;line-height:1.3}
+.stat.gold b{color:var(--gold)} .stat.acc b{color:var(--acc)} .stat.ok b{color:var(--ok)}
+.legend{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.legend h3{margin:0 0 8px;font-size:14px;color:var(--mut);font-weight:700}
+.legend .li{display:flex;gap:9px;align-items:flex-start;font-size:14px;margin:6px 0;color:#cddcf1}
+.legend .li b{color:var(--gold)}
+.toc{margin:22px 0 0}
+.toc h2{font-size:18px;margin:0 0 10px}
+.crow{display:flex;gap:10px;align-items:center;justify-content:space-between;text-decoration:none;
+color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+.crow .cname{display:block;min-width:0}
+.crow .cname b{display:block;font-size:15.5px;line-height:1.4}
+.crow .cname i{display:block;font-style:normal;font-size:11.5px;color:var(--mut);margin-top:2px}
+.ccells{display:flex;gap:6px;flex:0 0 auto}
+.cell{text-align:center;min-width:34px}
+.cell b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.cell i{display:block;font-style:normal;font-size:9.5px;color:var(--mut);margin-top:1px;white-space:nowrap}
+.cell.tot b{color:var(--acc)}
+.cell.dim b{color:#3d4f68}
+.kicker{margin:30px 0 10px;font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.2px}
+.chap{background:linear-gradient(140deg,#16273f,#0e1a2b);border:1px solid var(--line);border-radius:16px;padding:15px}
+.chap h2{margin:0;font-size:21px;line-height:1.35}
+.chen{font-size:13px;color:var(--mut);margin-top:4px;text-align:left}
+.cmeta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.cmeta .m{font-size:12px;color:#b9cbe4;background:rgba(90,169,255,.10);border:1px solid rgba(90,169,255,.22);border-radius:999px;padding:3px 9px}
+.seclbl{display:flex;align-items:baseline;gap:8px;margin:20px 0 10px;padding:0 2px}
+.seclbl .se{font-size:13px;color:var(--acc);font-weight:700;letter-spacing:.3px;direction:ltr}
+.seclbl .sa{font-size:13px;color:var(--mut)}
+.seclbl .sc{margin-inline-start:auto;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin:0 0 12px;scroll-margin-top:66px}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.qnum{min-width:33px;height:33px;padding:0 6px;border-radius:10px;background:#1b2b44;color:#cfe1ff;
+display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.star{font-size:12px;color:#1a1206;background:var(--gold);border-radius:999px;padding:3px 9px;font-weight:700;white-space:nowrap}
+.bank{font-size:12px;color:var(--mut);margin-inline-start:auto;white-space:nowrap}
+.qtext{margin:0 0 11px;font-size:17px;line-height:1.5;font-weight:600;text-align:left;
+font-family:"Segoe UI",Roboto,-apple-system,"Helvetica Neue",Arial,sans-serif}
+.opts{list-style:none;margin:0 0 11px;padding:0;display:grid;gap:7px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);
+border-radius:12px;padding:10px 11px;min-height:46px;direction:ltr}
+.opt .k{flex:0 0 25px;height:25px;border-radius:8px;background:#1c2c45;color:#bcd2f0;
+display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13.5px}
+.opt .ot{flex:1;min-width:0;font-size:16px;line-height:1.45;text-align:left}
+.q.on .opt.correct{border-color:var(--ok);background:var(--okbg)}
+.q.on .opt.correct .k{background:var(--ok);color:#04231a}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 11px;direction:ltr}
+.tf .opt{justify-content:center;align-items:center;min-height:52px}
+.tf .opt .k{flex:0 0 28px;height:28px;font-size:15px}
+.reveal{width:100%;min-height:50px;border-radius:12px;border:1px solid #2b4a74;background:#16273f;
+color:#bcd9ff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;padding:11px;transition:background .15s}
+.reveal:hover{background:#1b3050}
+.q.on .reveal{background:#132435;border-color:#27405f;color:#9fb6d4}
+.ans{margin-top:11px;border-radius:12px;border:1px solid rgba(53,211,154,.32);
+background:linear-gradient(180deg,rgba(53,211,154,.09),rgba(53,211,154,.03));padding:12px}
+.ans[hidden]{display:none}
+.lbl{font-size:12.5px;color:var(--ok);font-weight:700;margin-bottom:5px}
+.ansline{font-size:16px;line-height:1.5;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;direction:ltr;text-align:left}
+.ansline .letter{color:var(--ok);font-size:17px;direction:ltr}
+.fix{margin-top:9px;font-size:15px;color:#ffe3ad;background:rgba(240,182,76,.09);
+border:1px solid rgba(240,182,76,.30);border-radius:10px;padding:9px 10px;line-height:1.55}
+.fix .fx{display:block;font-size:12px;color:var(--gold);margin-bottom:3px}
+.fix .fxen{text-align:left;color:#ffe3ad;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:15px}
+.ansline .vd{color:#bff3dd;font-size:15px}
+ul.model{margin:4px 0 0;padding-inline-start:20px;direction:ltr;text-align:left}
+ul.model li{margin-bottom:7px;font-size:15.5px;line-height:1.6}
+ul.model li .en{text-align:left;display:inline}
+.info{margin-top:11px;border-top:1px dashed rgba(255,255,255,.13);padding-top:10px}
+.info .tag{font-size:12px;color:var(--gold);font-weight:700;margin-bottom:5px}
+.info p{margin:0 0 6px;font-size:15px;line-height:1.6}
+.info .ien{color:#d5e2f6;text-align:left}
+.info .iar{color:#c3d4ea}
+.note{margin:12px 0 0;background:rgba(240,182,76,.08);border:1px solid rgba(240,182,76,.28);
+border-radius:12px;padding:12px;font-size:15px;color:#ffe3ad}
+footer{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;line-height:1.8}
+.top{position:fixed;inset-inline-start:12px;bottom:14px;z-index:55;width:46px;height:46px;border-radius:50%;
+border:1px solid var(--line);background:#152238;color:#cfe1ff;font-size:18px;display:flex;align-items:center;
+justify-content:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+@media (max-width:420px){
+ .hero h1{font-size:25px}
+ .crow{flex-direction:column;align-items:stretch;gap:8px}
+ .ccells{justify-content:space-between}
+ .cell{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="ttl">HUM152</span><span class="selwrap"><select id="jump" aria-label="انتقل إلى فصل"><option value="top">الفهرس</option><option value="ch1">الفصل الأول · مقدمة</option><option value="ch2">الفصل الثاني · ما قبل الحواسيب</option><option value="ch3">الفصل الثالث · الحوسبة الميكانيكية</option><option value="ch4">الفصل الرابع · الكهروميكانيكية</option><option value="ch5">الفصل الخامس · الحاسب الإلكتروني</option><option value="ch6">الفصل السادس · تطور العتاد</option><option value="ch7">الفصل السابع · تاريخ البرمجيات</option><option value="ch8">من الفصل 12 · رواد الحوسبة ومستقبلها</option><option value="ch9">دوائر الـ relay والكروت المثقبة</option></select></span><span class="count" dir="ltr"><b id="cnt">0 / 129</b></span></div>
+<div class="wrap">
+<header class="hero" id="top">
+<div class="course">KAFRELSHEIKH UNIVERSITY · FACULTY OF COMPUTERS AND INFORMATION</div>
+<h1>تاريخ الحوسبة</h1>
+<div class="h1en" dir="ltr" lang="en">History of Computing · HUM152</div>
+<p class="sub">بنك الأسئلة كامل + أسئلة الميد ترم 2026–2027، مع الإجابة النموذجية مخفية تحت كل سؤال.</p>
+<div class="stats"><div class="stat acc"><b>129</b><i>سؤال</i></div><div class="stat"><b>76</b><i>اختيارات</i></div><div class="stat"><b>50</b><i>صح وغلط</i></div><div class="stat"><b>3</b><i>مقالي</i></div><div class="stat gold"><b>9</b><i>★ ميد ترم</i></div></div>
+<div class="legend"><h3>طريقة الاستخدام</h3><div class="li"><b>★ ميد ترم</b><span>السؤال ده جه في الميد ترم.</span></div><div class="li"><b>بنك الأسئلة</b><span>رقم السؤال في بنك الأسئلة الأصلي.</span></div><div class="li"><b>اعرض الإجابة</b><span>اضغط الزرار تحت أي سؤال عشان تشوف الإجابة، وارجع اضغطه تاني عشان تخفيها.</span></div></div>
+</header>
+<nav class="toc" id="toc"><h2>المحتويات</h2><a class="crow" href="#ch1"><span class="cname"><b>الفصل الأول · مقدمة</b><i dir="ltr" lang="en">Introduction to the History of Computing</i></span><span class="ccells"><span class="cell"><b>11</b><i>اختيارات</i></span><span class="cell"><b>4</b><i>صح وغلط</i></span><span class="cell"><b>1</b><i>سؤال مقالي</i></span><span class="cell tot"><b>16</b><i>المجموع</i></span></span></a><a class="crow" href="#ch2"><span class="cname"><b>الفصل الثاني · ما قبل الحواسيب</b><i dir="ltr" lang="en">The World Before Computers: Early Computing</i></span><span class="ccells"><span class="cell"><b>18</b><i>اختيارات</i></span><span class="cell"><b>11</b><i>صح وغلط</i></span><span class="cell"><b>1</b><i>سؤال مقالي</i></span><span class="cell tot"><b>30</b><i>المجموع</i></span></span></a><a class="crow" href="#ch3"><span class="cname"><b>الفصل الثالث · الحوسبة الميكانيكية</b><i dir="ltr" lang="en">Mechanical Computing and the Birth of Programmability</i></span><span class="ccells"><span class="cell"><b>7</b><i>اختيارات</i></span><span class="cell"><b>5</b><i>صح وغلط</i></span><span class="cell"><b>1</b><i>سؤال مقالي</i></span><span class="cell tot"><b>13</b><i>المجموع</i></span></span></a><a class="crow" href="#ch4"><span class="cname"><b>الفصل الرابع · الكهروميكانيكية</b><i dir="ltr" lang="en">From Mechanical to Electromechanical Computing</i></span><span class="ccells"><span class="cell"><b>4</b><i>اختيارات</i></span><span class="cell"><b>9</b><i>صح وغلط</i></span><span class="cell dim"><b>—</b><i>سؤال مقالي</i></span><span class="cell tot"><b>13</b><i>المجموع</i></span></span></a><a class="crow" href="#ch5"><span class="cname"><b>الفصل الخامس · الحاسب الإلكتروني</b><i dir="ltr" lang="en">The Birth of the Electronic Computer</i></span><span class="ccells"><span class="cell"><b>11</b><i>اختيارات</i></span><span class="cell"><b>7</b><i>صح وغلط</i></span><span class="cell dim"><b>—</b><i>سؤال مقالي</i></span><span class="cell tot"><b>18</b><i>المجموع</i></span></span></a><a class="crow" href="#ch6"><span class="cname"><b>الفصل السادس · تطور العتاد</b><i dir="ltr" lang="en">The Evolution of Computer Hardware</i></span><span class="ccells"><span class="cell"><b>11</b><i>اختيارات</i></span><span class="cell"><b>12</b><i>صح وغلط</i></span><span class="cell dim"><b>—</b><i>سؤال مقالي</i></span><span class="cell tot"><b>23</b><i>المجموع</i></span></span></a><a class="crow" href="#ch7"><span class="cname"><b>الفصل السابع · تاريخ البرمجيات</b><i dir="ltr" lang="en">The History of Computer Software</i></span><span class="ccells"><span class="cell"><b>6</b><i>اختيارات</i></span><span class="cell dim"><b>—</b><i>صح وغلط</i></span><span class="cell dim"><b>—</b><i>سؤال مقالي</i></span><span class="cell tot"><b>6</b><i>المجموع</i></span></span></a><a class="crow" href="#ch8"><span class="cname"><b>من الفصل 12 · رواد الحوسبة ومستقبلها</b><i dir="ltr" lang="en">Pioneers of Computing and the Future of Computing</i></span><span class="ccells"><span class="cell"><b>3</b><i>اختيارات</i></span><span class="cell"><b>1</b><i>صح وغلط</i></span><span class="cell dim"><b>—</b><i>سؤال مقالي</i></span><span class="cell tot"><b>4</b><i>المجموع</i></span></span></a><a class="crow" href="#ch9"><span class="cname"><b>دوائر الـ relay والكروت المثقبة</b><i dir="ltr" lang="en">Relay circuits and punched cards</i></span><span class="ccells"><span class="cell"><b>5</b><i>اختيارات</i></span><span class="cell"><b>1</b><i>صح وغلط</i></span><span class="cell dim"><b>—</b><i>سؤال مقالي</i></span><span class="cell tot"><b>6</b><i>المجموع</i></span></span></a></nav>
+<section class="chapwrap" id="ch1">
+<div class="kicker">أولًا · أسئلة المنهج (الفصول من 1 إلى 7)</div>
+<div class="chap">
+<h2>الفصل الأول · مقدمة</h2>
+<div class="chen" dir="ltr" lang="en">Introduction to the History of Computing</div>
+<div class="cmeta"><span class="m">16 سؤال</span><span class="m">اختيارات 11</span><span class="m">صح وغلط 4</span><span class="m">سؤال مقالي 1</span></div>
+</div>
+<div class="seclbl"><span class="se">Multiple choice</span><span class="sa">اختيارات</span><span class="sc">11</span></div>
+<article class="q" id="q1">
+<div class="qhead"><span class="qnum">1</span><span class="bank">بنك الأسئلة 3</span></div>
+<p class="qtext" dir="ltr" lang="en">What did the word “computer” originally describe?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">A job</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">A switch</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">A register</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">A storage device</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">A job</span></div>
+</div></article>
+<article class="q" id="q2">
+<div class="qhead"><span class="qnum">2</span><span class="bank">بنك الأسئلة 15</span></div>
+<p class="qtext" dir="ltr" lang="en">What does computing transform input data into?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Meaningful output</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Empty fields</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Blank records</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Unprocessed data</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Meaningful output</span></div>
+</div></article>
+<article class="q" id="q3">
+<div class="qhead"><span class="qnum">3</span><span class="bank">بنك الأسئلة 19</span></div>
+<p class="qtext" dir="ltr" lang="en">Which values represent true and false in Boolean logic, respectively?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">1 and 2</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">2 and 0</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">0 and 1</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">1 and 0</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">1 and 0</span></div>
+</div></article>
+<article class="q" id="q4">
+<div class="qhead"><span class="qnum">4</span><span class="bank">بنك الأسئلة 22</span></div>
+<p class="qtext" dir="ltr" lang="en">Which discipline combined logic and physical systems to develop algorithms and software abstractions?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Mechanical drafting</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Actuarial science</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Computer science</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Astronomy</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Computer science</span></div>
+</div></article>
+<article class="q" id="q5">
+<div class="qhead"><span class="qnum">5</span><span class="bank">بنك الأسئلة 27</span></div>
+<p class="qtext" dir="ltr" lang="en">How do modern digital circuits represent the two bit values physically?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">With two positions of an abacus bead</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">With distinct voltage levels</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">With two positions of a gear tooth</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">With two lengths of paper tape</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">With distinct voltage levels</span></div>
+</div></article>
+<article class="q" id="q6">
+<div class="qhead"><span class="qnum">6</span><span class="bank">بنك الأسئلة 32</span></div>
+<p class="qtext" dir="ltr" lang="en">Which field contributed set theory and formal logic to computing?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Electrical engineering</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Mechanical engineering</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Actuarial practice</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Theoretical mathematics</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">Theoretical mathematics</span></div>
+</div></article>
+<article class="q" id="q7">
+<div class="qhead"><span class="qnum">7</span><span class="bank">بنك الأسئلة 37</span></div>
+<p class="qtext" dir="ltr" lang="en">What did electrical and mechanical engineering contribute to early computers?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Physical components such as gears and switches</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">The notation of formal logic</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">The rules of set theory</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">The definition of computability</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Physical components such as gears and switches</span></div>
+</div></article>
+<article class="q" id="q8">
+<div class="qhead"><span class="qnum">8</span><span class="bank">بنك الأسئلة 51</span></div>
+<p class="qtext" dir="ltr" lang="en">Which example illustrates a move from centralized computing toward personal computing?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">From local machines to a shared mainframe</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">From separate workstations to a central computer</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">From PCs to centralized mainframes</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">From mainframes to PCs</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">From mainframes to PCs</span></div>
+</div></article>
+<article class="q" id="q9">
+<div class="qhead"><span class="qnum">9</span><span class="bank">بنك الأسئلة 63</span></div>
+<p class="qtext" dir="ltr" lang="en">What property must the individual steps of an algorithm have?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Each step must be unambiguous</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Each step must use a different number system</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Each step must require human intervention</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Each step must produce a printed table</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Each step must be unambiguous</span></div>
+</div></article>
+<article class="q" id="q10">
+<div class="qhead"><span class="qnum">10</span><span class="bank">بنك الأسئلة 70</span></div>
+<p class="qtext" dir="ltr" lang="en">Who expressed formal logic as binary mathematical statements?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Blaise Pascal</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">George Boole</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Herman Hollerith</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">William Oughtred</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">George Boole</span></div>
+</div></article>
+<article class="q" id="q11">
+<div class="qhead"><span class="qnum">11</span><span class="star">★ ميد ترم</span></div>
+<p class="qtext" dir="ltr" lang="en">Which era used vacuum tubes, transistors, and early integrated circuits?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Mechanical era</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Electromechanical era</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Electronic era</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Microprocessor era</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Electronic era</span></div>
+</div></article>
+<div class="seclbl"><span class="se">True or False</span><span class="sa">صح وغلط</span><span class="sc">4</span></div>
+<article class="q" id="q12">
+<div class="qhead"><span class="qnum">12</span><span class="bank">بنك الأسئلة 14</span></div>
+<p class="qtext" dir="ltr" lang="en">Computing executes formal mathematical or logical operations to transform input data into meaningful output.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q13">
+<div class="qhead"><span class="qnum">13</span><span class="bank">بنك الأسئلة 15</span></div>
+<p class="qtext" dir="ltr" lang="en">Set theory was a contribution of mechanical engineering to computing.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">of theoretical mathematics</div></div>
+</div></article>
+<article class="q" id="q14">
+<div class="qhead"><span class="qnum">14</span><span class="bank">بنك الأسئلة 21</span></div>
+<p class="qtext" dir="ltr" lang="en">Modern electronic digital systems represent bits through positions of mechanical gear teeth.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">through voltage levels</div></div>
+</div></article>
+<article class="q" id="q15">
+<div class="qhead"><span class="qnum">15</span><span class="bank">بنك الأسئلة 47</span></div>
+<p class="qtext" dir="ltr" lang="en">An algorithm is a finite and unambiguous sequence of instructions for solving a problem.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<div class="seclbl"><span class="se">Written question</span><span class="sa">سؤال مقالي</span><span class="sc">1</span></div>
+<article class="q" id="q16">
+<div class="qhead"><span class="qnum">16</span><span class="star">★ ميد ترم</span></div>
+<p class="qtext" dir="ltr" lang="en">Define an algorithm.</p>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة النموذجية</div>
+<ul class="model">
+<li><span class="en mb" dir="ltr" lang="en">A finite, unambiguous sequence of instructions designed to solve a specific problem.</span></li>
+</ul>
+</div></article>
+</section>
+<section class="chapwrap" id="ch2">
+<div class="chap">
+<h2>الفصل الثاني · ما قبل الحواسيب</h2>
+<div class="chen" dir="ltr" lang="en">The World Before Computers: Early Computing</div>
+<div class="cmeta"><span class="m">30 سؤال</span><span class="m">اختيارات 18</span><span class="m">صح وغلط 11</span><span class="m">سؤال مقالي 1</span></div>
+</div>
+<div class="seclbl"><span class="se">Multiple choice</span><span class="sa">اختيارات</span><span class="sc">18</span></div>
+<article class="q" id="q17">
+<div class="qhead"><span class="qnum">17</span><span class="bank">بنك الأسئلة 1</span></div>
+<p class="qtext" dir="ltr" lang="en">How did the Antikythera Mechanism perform calculations?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Numbered rods</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Bronze gears</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Punched cards</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Relay coils</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">Bronze gears</span></div>
+</div></article>
+<article class="q" id="q18">
+<div class="qhead"><span class="qnum">18</span><span class="bank">بنك الأسئلة 5</span></div>
+<p class="qtext" dir="ltr" lang="en">Which tool allowed engineers to align scales to calculate roots?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">The slide rule</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">The Pascaline</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">The Jacquard loom</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">The Sumerian abacus</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">The slide rule</span></div>
+</div></article>
+<article class="q" id="q19">
+<div class="qhead"><span class="qnum">19</span><span class="bank">بنك الأسئلة 12</span></div>
+<p class="qtext" dir="ltr" lang="en">What problem could an incorrect navigation table cause?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">A shipwreck</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">A memory fault</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">A relay failure</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">A gear jam</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">A shipwreck</span></div>
+</div></article>
+<article class="q" id="q20">
+<div class="qhead"><span class="qnum">20</span><span class="bank">بنك الأسئلة 13</span></div>
+<p class="qtext" dir="ltr" lang="en">What did people record with notches on bones?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Census cards</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Sales and lunar cycles</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Code labels</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Relay settings</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">Sales and lunar cycles</span></div>
+</div></article>
+<article class="q" id="q21">
+<div class="qhead"><span class="qnum">21</span><span class="bank">بنك الأسئلة 20</span></div>
+<p class="qtext" dir="ltr" lang="en">How did the operator set the gears of the Antikythera Mechanism in motion?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">By energizing a relay coil</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">By moving abacus beads</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">By turning a hand crank</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">By sliding a logarithmic scale</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">By turning a hand crank</span></div>
+</div></article>
+<article class="q" id="q22">
+<div class="qhead"><span class="qnum">22</span><span class="bank">بنك الأسئلة 26</span></div>
+<p class="qtext" dir="ltr" lang="en">Which device eventually displaced the slide rule in routine engineering calculations?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">The counting board</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">The tally stick</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">The electronic calculator</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">The stepped drum</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">The electronic calculator</span></div>
+</div></article>
+<article class="q" id="q23">
+<div class="qhead"><span class="qnum">23</span><span class="bank">بنك الأسئلة 29</span></div>
+<p class="qtext" dir="ltr" lang="en">Which tool represented place value with beads in columns?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Pascaline</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Sumerian abacus</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Napier’s Bones</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Slide rule</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">Sumerian abacus</span></div>
+</div></article>
+<article class="q" id="q24">
+<div class="qhead"><span class="qnum">24</span><span class="bank">بنك الأسئلة 31</span></div>
+<p class="qtext" dir="ltr" lang="en">How did the Antikythera Mechanism represent mathematical relationships physically?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Through electrical contact states</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Through magnetic polarity</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Through holes in cards</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Through gear ratios</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">Through gear ratios</span></div>
+</div></article>
+<article class="q" id="q25">
+<div class="qhead"><span class="qnum">25</span><span class="bank">بنك الأسئلة 42</span></div>
+<p class="qtext" dir="ltr" lang="en">Who designed the slide rule using logarithmic scales?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">William Oughtred</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Blaise Pascal</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">George Boole</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">John Napier</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">William Oughtred</span></div>
+</div></article>
+<article class="q" id="q26">
+<div class="qhead"><span class="qnum">26</span><span class="bank">بنك الأسئلة 43</span></div>
+<p class="qtext" dir="ltr" lang="en">Adding two logarithms corresponds to which operation on the original numbers?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Addition</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Subtraction</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Multiplication</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Finding the difference in their last digits</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Multiplication</span></div>
+</div></article>
+<article class="q" id="q27">
+<div class="qhead"><span class="qnum">27</span><span class="bank">بنك الأسئلة 55</span></div>
+<p class="qtext" dir="ltr" lang="en">What work did human computers perform?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Chip fabrication</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Circuit wiring</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Repetitive arithmetic</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Gear repair</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Repetitive arithmetic</span></div>
+</div></article>
+<article class="q" id="q28">
+<div class="qhead"><span class="qnum">28</span><span class="bank">بنك الأسئلة 58</span></div>
+<p class="qtext" dir="ltr" lang="en">Which activity was typical of people employed as human computers?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Maintaining vacuum tubes</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Producing astronomical tables</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Machining relay contacts</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Building magnetic drums</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">Producing astronomical tables</span></div>
+</div></article>
+<article class="q" id="q29">
+<div class="qhead"><span class="qnum">29</span><span class="bank">بنك الأسئلة 60</span></div>
+<p class="qtext" dir="ltr" lang="en">Which type of table helped sailors determine their course?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Navigation</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Census</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Mortality</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Insurance</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Navigation</span></div>
+</div></article>
+<article class="q" id="q30">
+<div class="qhead"><span class="qnum">30</span><span class="bank">بنك الأسئلة 64</span></div>
+<p class="qtext" dir="ltr" lang="en">What could the Antikythera Mechanism predict?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Sales totals</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Insurance risk</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Population growth</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Eclipses</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">Eclipses</span></div>
+</div></article>
+<article class="q" id="q31">
+<div class="qhead"><span class="qnum">31</span><span class="bank">بنك الأسئلة 65</span></div>
+<p class="qtext" dir="ltr" lang="en">How did a slide-rule user obtain the result of a calculation?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">By counting gear teeth by hand</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">By setting relay contacts</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">By aligning scales and reading the corresponding value</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">By counting holes in a deck of cards</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">By aligning scales and reading the corresponding value</span></div>
+</div></article>
+<article class="q" id="q32">
+<div class="qhead"><span class="qnum">32</span><span class="bank">بنك الأسئلة 67</span></div>
+<p class="qtext" dir="ltr" lang="en">What enabled a slide rule to perform multiplication and division?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Drum memory</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Beads</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Logarithmic scales</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Punched film</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Logarithmic scales</span></div>
+</div></article>
+<article class="q" id="q33">
+<div class="qhead"><span class="qnum">33</span><span class="bank">بنك الأسئلة 68</span></div>
+<p class="qtext" dir="ltr" lang="en">What did the rods known as Napier’s Bones help simplify?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Sorting census cards</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Multiplication and division of multi-digit numbers</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Controlling the pattern woven by a loom</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Encoding machine instructions</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">Multiplication and division of multi-digit numbers</span></div>
+</div></article>
+<article class="q" id="q34">
+<div class="qhead"><span class="qnum">34</span><span class="star">★ ميد ترم</span></div>
+<p class="qtext" dir="ltr" lang="en">What did Napier’s logarithms transform multiplication into?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Addition</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Subtraction</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Division</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Counting</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Addition</span></div>
+</div></article>
+<div class="seclbl"><span class="se">True or False</span><span class="sa">صح وغلط</span><span class="sc">11</span></div>
+<article class="q" id="q35">
+<div class="qhead"><span class="qnum">35</span><span class="bank">بنك الأسئلة 7</span></div>
+<p class="qtext" dir="ltr" lang="en">The Antikythera Mechanism was made from wooden gears.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">bronze gears</div></div>
+</div></article>
+<article class="q" id="q36">
+<div class="qhead"><span class="qnum">36</span><span class="bank">بنك الأسئلة 11</span></div>
+<p class="qtext" dir="ltr" lang="en">Producing a published set of astronomical tables could take teams months.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q37">
+<div class="qhead"><span class="qnum">37</span><span class="bank">بنك الأسئلة 17</span></div>
+<p class="qtext" dir="ltr" lang="en">Napier’s Bones used sliding logarithmic scales to perform multiplication and division.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">numbered rods (sliding log scales = slide rule)</div></div>
+</div></article>
+<article class="q" id="q38">
+<div class="qhead"><span class="qnum">38</span><span class="bank">بنك الأسئلة 20</span></div>
+<p class="qtext" dir="ltr" lang="en">Human computers were organized into mathematicians, supervisors, and executors.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q39">
+<div class="qhead"><span class="qnum">39</span><span class="bank">بنك الأسئلة 29</span></div>
+<p class="qtext" dir="ltr" lang="en">Long hours of manual calculation improved concentration and reduced errors.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">fatigue increased errors</div></div>
+</div></article>
+<article class="q" id="q40">
+<div class="qhead"><span class="qnum">40</span><span class="bank">بنك الأسئلة 30</span></div>
+<p class="qtext" dir="ltr" lang="en">John Napier introduced logarithms in 1614 and Napier’s Bones in 1617.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q41">
+<div class="qhead"><span class="qnum">41</span><span class="bank">بنك الأسئلة 31</span></div>
+<p class="qtext" dir="ltr" lang="en">The Antikythera Mechanism calculated solar and lunar positions to predict eclipses.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q42">
+<div class="qhead"><span class="qnum">42</span><span class="bank">بنك الأسئلة 38</span></div>
+<p class="qtext" dir="ltr" lang="en">The printing press removed all transcription errors from mathematical tables.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">typesetting errors still occurred</div></div>
+</div></article>
+<article class="q" id="q43">
+<div class="qhead"><span class="qnum">43</span><span class="bank">بنك الأسئلة 41</span></div>
+<p class="qtext" dir="ltr" lang="en">William Oughtred designed the slide rule using sliding logarithmic scales.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q44">
+<div class="qhead"><span class="qnum">44</span><span class="bank">بنك الأسئلة 42</span></div>
+<p class="qtext" dir="ltr" lang="en">The need for speed and accuracy encouraged the design of automatic calculating machines.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q45">
+<div class="qhead"><span class="qnum">45</span><span class="bank">بنك الأسئلة 45</span></div>
+<p class="qtext" dir="ltr" lang="en">The slide rule remained the main engineering calculator until the 1990s.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">until the 1970s</div></div>
+</div></article>
+<div class="seclbl"><span class="se">Written question</span><span class="sa">سؤال مقالي</span><span class="sc">1</span></div>
+<article class="q" id="q46">
+<div class="qhead"><span class="qnum">46</span><span class="star">★ ميد ترم</span></div>
+<p class="qtext" dir="ltr" lang="en">List three limitations of manual computation.</p>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة النموذجية</div>
+<ul class="model">
+<li><span class="en mb" dir="ltr" lang="en">Human fatigue and inconsistency, which cause arithmetic errors.</span></li>
+<li><span class="en mb" dir="ltr" lang="en">Speed bottlenecks: people could not keep up with the volume of data.</span></li>
+<li><span class="en mb" dir="ltr" lang="en">Typesetting and transcription errors when tables were printed.</span></li>
+</ul>
+</div></article>
+</section>
+<section class="chapwrap" id="ch3">
+<div class="chap">
+<h2>الفصل الثالث · الحوسبة الميكانيكية</h2>
+<div class="chen" dir="ltr" lang="en">Mechanical Computing and the Birth of Programmability</div>
+<div class="cmeta"><span class="m">13 سؤال</span><span class="m">اختيارات 7</span><span class="m">صح وغلط 5</span><span class="m">سؤال مقالي 1</span></div>
+</div>
+<div class="seclbl"><span class="se">Multiple choice</span><span class="sa">اختيارات</span><span class="sc">7</span></div>
+<article class="q" id="q47">
+<div class="qhead"><span class="qnum">47</span><span class="bank">بنك الأسئلة 2</span></div>
+<p class="qtext" dir="ltr" lang="en">Why were thousands of tiny gears difficult to manufacture?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Short circuits</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Heat from tubes</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Low voltage</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Tight tolerances</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">Tight tolerances</span></div>
+</div></article>
+<article class="q" id="q48">
+<div class="qhead"><span class="qnum">48</span><span class="bank">بنك الأسئلة 28</span></div>
+<p class="qtext" dir="ltr" lang="en">Why did gears and levers sometimes jam?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Voltage loss</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Weak magnetism</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Friction</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Excess current</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Friction</span></div>
+</div></article>
+<article class="q" id="q49">
+<div class="qhead"><span class="qnum">49</span><span class="bank">بنك الأسئلة 44</span></div>
+<p class="qtext" dir="ltr" lang="en">What feature helped the Pascaline add numbers accurately?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Automatic carry</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Card sorting</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Binary logic</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Magnetic storage</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Automatic carry</span></div>
+</div></article>
+<article class="q" id="q50">
+<div class="qhead"><span class="qnum">50</span><span class="bank">بنك الأسئلة 46</span></div>
+<p class="qtext" dir="ltr" lang="en">What did Ada Lovelace suggest machines could process in addition to numbers?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Mercury waves</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Relay coils</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Mechanical energy</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Symbols</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">Symbols</span></div>
+</div></article>
+<article class="q" id="q51">
+<div class="qhead"><span class="qnum">51</span><span class="bank">بنك الأسئلة 47</span></div>
+<p class="qtext" dir="ltr" lang="en">How many 50-digit numbers could the Store of the Analytical Engine hold?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">1,000</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">10</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">100</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">50</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">1,000</span></div>
+</div></article>
+<article class="q" id="q52">
+<div class="qhead"><span class="qnum">52</span><span class="bank">بنك الأسئلة 49</span></div>
+<p class="qtext" dir="ltr" lang="en">Which creative applications did Ada Lovelace envisage for computing?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Music and graphics</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Ship navigation and artillery firing tables</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Census sorting and summary printing</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Insurance and mortality tables</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Music and graphics</span></div>
+</div></article>
+<article class="q" id="q53">
+<div class="qhead"><span class="qnum">53</span><span class="star">★ ميد ترم</span></div>
+<p class="qtext" dir="ltr" lang="en">Who authored the first algorithm intended for execution on a machine?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">George Boole</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Herman Hollerith</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Charles Babbage</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Ada Lovelace</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">Ada Lovelace</span></div>
+</div></article>
+<div class="seclbl"><span class="se">True or False</span><span class="sa">صح وغلط</span><span class="sc">5</span></div>
+<article class="q" id="q54">
+<div class="qhead"><span class="qnum">54</span><span class="bank">بنك الأسئلة 3</span></div>
+<p class="qtext" dir="ltr" lang="en">Ada Lovelace imagined machines working with symbols beyond mathematics.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q55">
+<div class="qhead"><span class="qnum">55</span><span class="bank">بنك الأسئلة 10</span></div>
+<p class="qtext" dir="ltr" lang="en">Ada Lovelace wrote an algorithm intended to be executed by a machine.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q56">
+<div class="qhead"><span class="qnum">56</span><span class="bank">بنك الأسئلة 12</span></div>
+<p class="qtext" dir="ltr" lang="en">Babbage’s Difference Engine automated polynomial calculations.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q57">
+<div class="qhead"><span class="qnum">57</span><span class="bank">بنك الأسئلة 23</span></div>
+<p class="qtext" dir="ltr" lang="en">The Mill served as the memory unit of the Analytical Engine.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">the Mill was the CPU; the Store was memory</div></div>
+</div></article>
+<article class="q" id="q58">
+<div class="qhead"><span class="qnum">58</span><span class="bank">بنك الأسئلة 36</span></div>
+<p class="qtext" dir="ltr" lang="en">The Pascaline was designed to perform all four basic arithmetic operations.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">addition and subtraction</div></div>
+</div></article>
+<div class="seclbl"><span class="se">Written question</span><span class="sa">سؤال مقالي</span><span class="sc">1</span></div>
+<article class="q" id="q59">
+<div class="qhead"><span class="qnum">59</span><span class="star">★ ميد ترم</span></div>
+<p class="qtext" dir="ltr" lang="en">State the function of each part of the Analytical Engine: the Store, the Mill, and the Control Unit.</p>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة النموذجية</div>
+<ul class="model">
+<li><span class="en mb" dir="ltr" lang="en">Store: the memory; holds 1,000 numbers of up to 50 digits.</span></li>
+<li><span class="en mb" dir="ltr" lang="en">Mill: the CPU; performs arithmetic on numbers fetched from the Store.</span></li>
+<li><span class="en mb" dir="ltr" lang="en">Control Unit: directs the machine with punched cards. Operation cards choose the operation, variable cards choose Store locations, number cards supply constants; it supports branching and loops.</span></li>
+</ul>
+</div></article>
+</section>
+<section class="chapwrap" id="ch4">
+<div class="chap">
+<h2>الفصل الرابع · الكهروميكانيكية</h2>
+<div class="chen" dir="ltr" lang="en">From Mechanical to Electromechanical Computing</div>
+<div class="cmeta"><span class="m">13 سؤال</span><span class="m">اختيارات 4</span><span class="m">صح وغلط 9</span></div>
+</div>
+<div class="seclbl"><span class="se">Multiple choice</span><span class="sa">اختيارات</span><span class="sc">4</span></div>
+<article class="q" id="q60">
+<div class="qhead"><span class="qnum">60</span><span class="bank">بنك الأسئلة 48</span></div>
+<p class="qtext" dir="ltr" lang="en">What replaced mechanical links in electromechanical systems?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Rods and beads</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Tally marks</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Gears and levers</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Pulses and relays</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">Pulses and relays</span></div>
+</div></article>
+<article class="q" id="q61">
+<div class="qhead"><span class="qnum">61</span><span class="bank">بنك الأسئلة 50</span></div>
+<p class="qtext" dir="ltr" lang="en">What did operators do during keypunching?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Transcribed source data into patterns of holes</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Printed the final reports</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Counted totals across card batches</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Routed completed cards into pockets</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Transcribed source data into patterns of holes</span></div>
+</div></article>
+<article class="q" id="q62">
+<div class="qhead"><span class="qnum">62</span><span class="bank">بنك الأسئلة 61</span></div>
+<p class="qtext" dir="ltr" lang="en">What type of switch was used to automate logic in electromechanical computers?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">An electromagnetic relay</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">A vacuum tube</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">A transistor</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">A silicon integrated circuit</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">An electromagnetic relay</span></div>
+</div></article>
+<article class="q" id="q63">
+<div class="qhead"><span class="qnum">63</span><span class="star">★ ميد ترم</span></div>
+<p class="qtext" dir="ltr" lang="en">What was the Turing Bombe used for?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Printing actuarial tables</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Supporting the deduction of Enigma key settings</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Predicting lunar eclipses</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Sorting census cards</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">Supporting the deduction of Enigma key settings</span></div>
+</div></article>
+<div class="seclbl"><span class="se">True or False</span><span class="sa">صح وغلط</span><span class="sc">9</span></div>
+<article class="q" id="q64">
+<div class="qhead"><span class="qnum">64</span><span class="bank">بنك الأسئلة 4</span></div>
+<p class="qtext" dir="ltr" lang="en">The Electromechanical Era relied only on vacuum tubes to automate logic.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">it used electrical relays and switches</div></div>
+</div></article>
+<article class="q" id="q65">
+<div class="qhead"><span class="qnum">65</span><span class="bank">بنك الأسئلة 8</span></div>
+<p class="qtext" dir="ltr" lang="en">The Harvard Mark I contained about 18,000 vacuum tubes.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">about 3,300 relays (18,000 tubes was ENIAC)</div></div>
+</div></article>
+<article class="q" id="q66">
+<div class="qhead"><span class="qnum">66</span><span class="bank">بنك الأسئلة 18</span></div>
+<p class="qtext" dir="ltr" lang="en">Hollerith’s tabulator used spring pins and mercury contacts to read punched cards.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q67">
+<div class="qhead"><span class="qnum">67</span><span class="bank">بنك الأسئلة 19</span></div>
+<p class="qtext" dir="ltr" lang="en">An electromagnetic relay uses semiconductor material to switch circuits.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">a coil and a moving armature</div></div>
+</div></article>
+<article class="q" id="q68">
+<div class="qhead"><span class="qnum">68</span><span class="bank">بنك الأسئلة 22</span></div>
+<p class="qtext" dir="ltr" lang="en">The Turing Bombe tested Enigma settings by ruling out logical contradictions.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q69">
+<div class="qhead"><span class="qnum">69</span><span class="bank">بنك الأسئلة 24</span></div>
+<p class="qtext" dir="ltr" lang="en">The Z3 used vacuum tubes as its switching components.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">electromechanical relays</div></div>
+</div></article>
+<article class="q" id="q70">
+<div class="qhead"><span class="qnum">70</span><span class="bank">بنك الأسئلة 27</span></div>
+<p class="qtext" dir="ltr" lang="en">Hollerith’s tabulating machine was built to calculate polynomial values.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">to process census data</div></div>
+</div></article>
+<article class="q" id="q71">
+<div class="qhead"><span class="qnum">71</span><span class="bank">بنك الأسئلة 48</span></div>
+<p class="qtext" dir="ltr" lang="en">The Z3 was built by John Mauchly and J. Presper Eckert in the United States.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">by Konrad Zuse in Germany</div></div>
+</div></article>
+<article class="q" id="q72">
+<div class="qhead"><span class="qnum">72</span><span class="bank">بنك الأسئلة 50</span></div>
+<p class="qtext" dir="ltr" lang="en">Hollerith’s punched cards encoded only the names of people in the census.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">age, gender, occupation, citizenship…</div></div>
+</div></article>
+</section>
+<section class="chapwrap" id="ch5">
+<div class="chap">
+<h2>الفصل الخامس · الحاسب الإلكتروني</h2>
+<div class="chen" dir="ltr" lang="en">The Birth of the Electronic Computer</div>
+<div class="cmeta"><span class="m">18 سؤال</span><span class="m">اختيارات 11</span><span class="m">صح وغلط 7</span></div>
+</div>
+<div class="seclbl"><span class="se">Multiple choice</span><span class="sa">اختيارات</span><span class="sc">11</span></div>
+<article class="q" id="q73">
+<div class="qhead"><span class="qnum">73</span><span class="bank">بنك الأسئلة 7</span></div>
+<p class="qtext" dir="ltr" lang="en">Why could vacuum tubes switch faster than relays?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Slower pulses</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Larger gears</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">No moving contacts</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Longer wires</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">No moving contacts</span></div>
+</div></article>
+<article class="q" id="q74">
+<div class="qhead"><span class="qnum">74</span><span class="bank">بنك الأسئلة 14</span></div>
+<p class="qtext" dir="ltr" lang="en">How many vacuum tubes did the early Colossus design use?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">About 300</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Over 1,500</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">About 20</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">About 50</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">Over 1,500</span></div>
+</div></article>
+<article class="q" id="q75">
+<div class="qhead"><span class="qnum">75</span><span class="bank">بنك الأسئلة 16</span></div>
+<p class="qtext" dir="ltr" lang="en">Which arithmetic system did the Atanasoff–Berry Computer use?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Decimal</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Octal</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Hexadecimal</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Binary</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">Binary</span></div>
+</div></article>
+<article class="q" id="q76">
+<div class="qhead"><span class="qnum">76</span><span class="bank">بنك الأسئلة 21</span></div>
+<p class="qtext" dir="ltr" lang="en">How were memory and processing organized in the Atanasoff–Berry Computer?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Both were stored as holes in cards</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Both were performed by a single relay contact</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">They were separate</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Both were carried out by the same drum surface</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">They were separate</span></div>
+</div></article>
+<article class="q" id="q77">
+<div class="qhead"><span class="qnum">77</span><span class="bank">بنك الأسئلة 30</span></div>
+<p class="qtext" dir="ltr" lang="en">What type of messages did Colossus analyze?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">German Lorenz cipher messages</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">US census records</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Actuarial tables</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Astronomical predictions</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">German Lorenz cipher messages</span></div>
+</div></article>
+<article class="q" id="q78">
+<div class="qhead"><span class="qnum">78</span><span class="bank">بنك الأسئلة 36</span></div>
+<p class="qtext" dir="ltr" lang="en">What does a stored-program computer keep in memory?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Code and data</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Inputs only</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Results only</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Addresses only</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Code and data</span></div>
+</div></article>
+<article class="q" id="q79">
+<div class="qhead"><span class="qnum">79</span><span class="bank">بنك الأسئلة 41</span></div>
+<p class="qtext" dir="ltr" lang="en">Which component provided regenerative memory in the Atanasoff–Berry Computer?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Capacitor drums</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Mercury delay lines</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Ferrite rings</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Williams tubes</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Capacitor drums</span></div>
+</div></article>
+<article class="q" id="q80">
+<div class="qhead"><span class="qnum">80</span><span class="bank">بنك الأسئلة 45</span></div>
+<p class="qtext" dir="ltr" lang="en">About how many vacuum tubes performed calculations in the Atanasoff–Berry Computer?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">300</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">70,000</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">18,000</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">1,500</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">300</span></div>
+</div></article>
+<article class="q" id="q81">
+<div class="qhead"><span class="qnum">81</span><span class="bank">بنك الأسئلة 56</span></div>
+<p class="qtext" dir="ltr" lang="en">Which set contains three basic Boolean operations?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">AND, OR, NOT</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">INPUT, PRINT, SORT</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">ADD, SUB, LOAD</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">FETCH, DECODE, EXECUTE</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">AND, OR, NOT</span></div>
+</div></article>
+<article class="q" id="q82">
+<div class="qhead"><span class="qnum">82</span><span class="bank">بنك الأسئلة 66</span></div>
+<p class="qtext" dir="ltr" lang="en">How did operators set up a program on the original ENIAC?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Magnetic tape</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Punched rods</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Movie film</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Cables and switches</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">Cables and switches</span></div>
+</div></article>
+<article class="q" id="q83">
+<div class="qhead"><span class="qnum">83</span><span class="bank">بنك الأسئلة 69</span></div>
+<p class="qtext" dir="ltr" lang="en">Who developed Colossus at Bletchley Park?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">John Atanasoff</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Konrad Zuse</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Tommy Flowers</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Maurice Wilkes</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Tommy Flowers</span></div>
+</div></article>
+<div class="seclbl"><span class="se">True or False</span><span class="sa">صح وغلط</span><span class="sc">7</span></div>
+<article class="q" id="q84">
+<div class="qhead"><span class="qnum">84</span><span class="bank">بنك الأسئلة 1</span></div>
+<p class="qtext" dir="ltr" lang="en">ENIAC used decimal representation and had 20 accumulator registers.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q85">
+<div class="qhead"><span class="qnum">85</span><span class="bank">بنك الأسئلة 2</span></div>
+<p class="qtext" dir="ltr" lang="en">Each ENIAC accumulator stored a signed 50-digit number.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">a signed 10-digit number</div></div>
+</div></article>
+<article class="q" id="q86">
+<div class="qhead"><span class="qnum">86</span><span class="bank">بنك الأسئلة 25</span></div>
+<p class="qtext" dir="ltr" lang="en">The three standard logical operators introduced for circuit design were AND, OR, and XOR.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">AND, OR and NOT</div></div>
+</div></article>
+<article class="q" id="q87">
+<div class="qhead"><span class="qnum">87</span><span class="bank">بنك الأسئلة 26</span></div>
+<p class="qtext" dir="ltr" lang="en">ENIAC used about 18,000 vacuum tubes and consumed more than 150 kW of power.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q88">
+<div class="qhead"><span class="qnum">88</span><span class="bank">بنك الأسئلة 43</span></div>
+<p class="qtext" dir="ltr" lang="en">The IBM 650 used magnetic-drum memory and became widely used during the 1950s.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q89">
+<div class="qhead"><span class="qnum">89</span><span class="bank">بنك الأسئلة 44</span></div>
+<p class="qtext" dir="ltr" lang="en">In the Von Neumann architecture, the CPU stores instructions while main memory stores only data.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">main memory stores both instructions and data</div></div>
+</div></article>
+<article class="q" id="q90">
+<div class="qhead"><span class="qnum">90</span><span class="bank">بنك الأسئلة 46</span></div>
+<p class="qtext" dir="ltr" lang="en">The Control Unit fetches and decodes instructions, while the ALU performs arithmetic and logic.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+</section>
+<section class="chapwrap" id="ch6">
+<div class="chap">
+<h2>الفصل السادس · تطور العتاد</h2>
+<div class="chen" dir="ltr" lang="en">The Evolution of Computer Hardware</div>
+<div class="cmeta"><span class="m">23 سؤال</span><span class="m">اختيارات 11</span><span class="m">صح وغلط 12</span></div>
+</div>
+<div class="seclbl"><span class="se">Multiple choice</span><span class="sa">اختيارات</span><span class="sc">11</span></div>
+<article class="q" id="q91">
+<div class="qhead"><span class="qnum">91</span><span class="bank">بنك الأسئلة 8</span></div>
+<p class="qtext" dir="ltr" lang="en">What does a microprocessor implement on one integrated circuit?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">A CPU</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">A magnetic drum</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">A card sorter</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">A relay panel</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">A CPU</span></div>
+</div></article>
+<article class="q" id="q92">
+<div class="qhead"><span class="qnum">92</span><span class="bank">بنك الأسئلة 11</span></div>
+<p class="qtext" dir="ltr" lang="en">Where was the transistor demonstrated in 1947?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">The University of Pennsylvania</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Iowa State University</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Bell Labs</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Bletchley Park</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Bell Labs</span></div>
+</div></article>
+<article class="q" id="q93">
+<div class="qhead"><span class="qnum">93</span><span class="bank">بنك الأسئلة 23</span></div>
+<p class="qtext" dir="ltr" lang="en">Which researchers contributed to the development of the transistor at Bell Labs?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Bardeen, Brattain and Shockley</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Kilby and Noyce</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Atanasoff and Berry</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Eckert and Mauchly</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Bardeen, Brattain and Shockley</span></div>
+</div></article>
+<article class="q" id="q94">
+<div class="qhead"><span class="qnum">94</span><span class="bank">بنك الأسئلة 24</span></div>
+<p class="qtext" dir="ltr" lang="en">Why did vacuum-tube computers need frequent maintenance?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Hot filaments could burn out</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Their punched cards had to be magnetized</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Their ferrite rings needed continuous heating</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Their gears had to be reshaped</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Hot filaments could burn out</span></div>
+</div></article>
+<article class="q" id="q95">
+<div class="qhead"><span class="qnum">95</span><span class="bank">بنك الأسئلة 33</span></div>
+<p class="qtext" dir="ltr" lang="en">Where did a magnetic drum store information?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">On its rotating coated surface</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">In acoustic waves in mercury</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">In the position of relay springs</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">In the holes of a paper tape</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">On its rotating coated surface</span></div>
+</div></article>
+<article class="q" id="q96">
+<div class="qhead"><span class="qnum">96</span><span class="bank">بنك الأسئلة 39</span></div>
+<p class="qtext" dir="ltr" lang="en">What two functions can a transistor perform on electrical signals?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Encoding and weaving</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Punching and tabulating</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Switching and amplification</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Sorting and printing</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Switching and amplification</span></div>
+</div></article>
+<article class="q" id="q97">
+<div class="qhead"><span class="qnum">97</span><span class="bank">بنك الأسئلة 52</span></div>
+<p class="qtext" dir="ltr" lang="en">Which technology characterized fourth-generation computers?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Vacuum tubes</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Relays</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Microprocessors</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Discrete transistors</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Microprocessors</span></div>
+</div></article>
+<article class="q" id="q98">
+<div class="qhead"><span class="qnum">98</span><span class="bank">بنك الأسئلة 53</span></div>
+<p class="qtext" dir="ltr" lang="en">What approximately doubles every two years under Moore’s Law?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Supply voltage</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Transistors per chip</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Chip area</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Pin count</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">Transistors per chip</span></div>
+</div></article>
+<article class="q" id="q99">
+<div class="qhead"><span class="qnum">99</span><span class="bank">بنك الأسئلة 54</span></div>
+<p class="qtext" dir="ltr" lang="en">Which part of a vacuum tube was a source of heat?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">The armature</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">The contact spring</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">The filament</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">The punched-card reader</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">The filament</span></div>
+</div></article>
+<article class="q" id="q100">
+<div class="qhead"><span class="qnum">100</span><span class="bank">بنك الأسئلة 57</span></div>
+<p class="qtext" dir="ltr" lang="en">Which term means that several system functions are integrated on one chip?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Magnetic core memory</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">System-on-Chip</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Delay-line memory</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Relay logic</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">System-on-Chip</span></div>
+</div></article>
+<article class="q" id="q101">
+<div class="qhead"><span class="qnum">101</span><span class="bank">بنك الأسئلة 62</span></div>
+<p class="qtext" dir="ltr" lang="en">Which material allows a transistor to switch and amplify signals?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">A bronze gear train</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Liquid mercury</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">A heated vacuum-tube filament</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">A semiconductor</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">A semiconductor</span></div>
+</div></article>
+<div class="seclbl"><span class="se">True or False</span><span class="sa">صح وغلط</span><span class="sc">12</span></div>
+<article class="q" id="q102">
+<div class="qhead"><span class="qnum">102</span><span class="bank">بنك الأسئلة 5</span></div>
+<p class="qtext" dir="ltr" lang="en">A microprocessor can place an entire CPU on a single silicon die.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q103">
+<div class="qhead"><span class="qnum">103</span><span class="bank">بنك الأسئلة 6</span></div>
+<p class="qtext" dir="ltr" lang="en">Moore described the trend in transistor counts in 1965.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q104">
+<div class="qhead"><span class="qnum">104</span><span class="bank">بنك الأسئلة 9</span></div>
+<p class="qtext" dir="ltr" lang="en">Mercury delay-line memory stored binary pulses as acoustic waves in liquid mercury.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q105">
+<div class="qhead"><span class="qnum">105</span><span class="bank">بنك الأسئلة 13</span></div>
+<p class="qtext" dir="ltr" lang="en">A vacuum tube filament can burn out during operation.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q106">
+<div class="qhead"><span class="qnum">106</span><span class="bank">بنك الأسئلة 16</span></div>
+<p class="qtext" dir="ltr" lang="en">Magnetic core memory used ferrite rings to represent binary states.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+<article class="q" id="q107">
+<div class="qhead"><span class="qnum">107</span><span class="bank">بنك الأسئلة 28</span></div>
+<p class="qtext" dir="ltr" lang="en">The IBM 7090, CDC 1604 and PDP-1 used vacuum tubes as their main switching components.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">transistors (2nd generation)</div></div>
+</div></article>
+<article class="q" id="q108">
+<div class="qhead"><span class="qnum">108</span><span class="bank">بنك الأسئلة 32</span></div>
+<p class="qtext" dir="ltr" lang="en">An SoC integrates only a CPU and excludes other system functions.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">it also integrates GPU, memory controller, radios…</div></div>
+</div></article>
+<article class="q" id="q109">
+<div class="qhead"><span class="qnum">109</span><span class="bank">بنك الأسئلة 34</span></div>
+<p class="qtext" dir="ltr" lang="en">A transistor requires a heated filament to operate.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">it is solid-state, with no filament</div></div>
+</div></article>
+<article class="q" id="q110">
+<div class="qhead"><span class="qnum">110</span><span class="bank">بنك الأسئلة 35</span></div>
+<p class="qtext" dir="ltr" lang="en">A qubit stores information exactly like an ordinary bit, with the same classical behavior.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">it uses superposition and entanglement</div></div>
+</div></article>
+<article class="q" id="q111">
+<div class="qhead"><span class="qnum">111</span><span class="bank">بنك الأسئلة 39</span></div>
+<p class="qtext" dir="ltr" lang="en">Bell Labs demonstrated the first transistor in 1971.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">in 1947</div></div>
+</div></article>
+<article class="q" id="q112">
+<div class="qhead"><span class="qnum">112</span><span class="bank">بنك الأسئلة 40</span></div>
+<p class="qtext" dir="ltr" lang="en">Quantum tunneling becomes less relevant as electronic devices become extremely small.</p>
+<div class="tf">
+<div class="opt" data-k="T"><span class="k">T</span></div>
+<div class="opt correct" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">F</b><span class="vd">غلط</span></div>
+<div class="fix"><b class="fx">التصحيح</b><div class="fxen" dir="ltr" lang="en">it becomes a bigger problem</div></div>
+</div></article>
+<article class="q" id="q113">
+<div class="qhead"><span class="qnum">113</span><span class="bank">بنك الأسئلة 49</span></div>
+<p class="qtext" dir="ltr" lang="en">An integrated circuit places interconnected electronic components on a silicon chip.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+</div></article>
+</section>
+<section class="chapwrap" id="ch7">
+<div class="chap">
+<h2>الفصل السابع · تاريخ البرمجيات</h2>
+<div class="chen" dir="ltr" lang="en">The History of Computer Software</div>
+<div class="cmeta"><span class="m">6 سؤال</span><span class="m">اختيارات 6</span></div>
+</div>
+<div class="seclbl"><span class="se">Multiple choice</span><span class="sa">اختيارات</span><span class="sc">6</span></div>
+<article class="q" id="q114">
+<div class="qhead"><span class="qnum">114</span><span class="bank">بنك الأسئلة 4</span></div>
+<p class="qtext" dir="ltr" lang="en">What determines the instruction codes a machine can execute?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Display</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Processor</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Printer</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Card sorter</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">Processor</span></div>
+</div></article>
+<article class="q" id="q115">
+<div class="qhead"><span class="qnum">115</span><span class="bank">بنك الأسئلة 6</span></div>
+<p class="qtext" dir="ltr" lang="en">How does assembly language express low-level operations?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Mnemonics</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Gear positions</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Voltages</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Raw bits only</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Mnemonics</span></div>
+</div></article>
+<article class="q" id="q116">
+<div class="qhead"><span class="qnum">116</span><span class="bank">بنك الأسئلة 10</span></div>
+<p class="qtext" dir="ltr" lang="en">What was a drawback of writing raw machine code?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Worn gears</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Slow relays</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Frequent errors</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Long labels</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Frequent errors</span></div>
+</div></article>
+<article class="q" id="q117">
+<div class="qhead"><span class="qnum">117</span><span class="bank">بنك الأسئلة 17</span></div>
+<p class="qtext" dir="ltr" lang="en">How does machine code represent instructions?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Formulas</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Written descriptions</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Native codes</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Symbolic labels</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Native codes</span></div>
+</div></article>
+<article class="q" id="q118">
+<div class="qhead"><span class="qnum">118</span><span class="bank">بنك الأسئلة 25</span></div>
+<p class="qtext" dir="ltr" lang="en">How were some early computer instructions entered?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Switch settings</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Abacus beads</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Gear ratios</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Slide rules</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Switch settings</span></div>
+</div></article>
+<article class="q" id="q119">
+<div class="qhead"><span class="qnum">119</span><span class="bank">بنك الأسئلة 34</span></div>
+<p class="qtext" dir="ltr" lang="en">Which programming practice emerged in response to growing software complexity?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Typesetting tables by hand</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Replacing electronic circuits with gears</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Tabulating census cards</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Structured programming</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">Structured programming</span></div>
+</div></article>
+<div class="note">مفيش أسئلة صح وغلط على الفصل ده في بنك الأسئلة.</div>
+</section>
+<section class="chapwrap" id="ch8">
+<div class="kicker">ثانيًا · أسئلة خارج الفصول السبعة (ومعاها المعلومة)</div>
+<div class="chap">
+<h2>من الفصل 12 · رواد الحوسبة ومستقبلها</h2>
+<div class="chen" dir="ltr" lang="en">Pioneers of Computing and the Future of Computing</div>
+<div class="cmeta"><span class="m">4 سؤال</span><span class="m">اختيارات 3</span><span class="m">صح وغلط 1</span></div>
+</div>
+<div class="seclbl"><span class="se">Multiple choice</span><span class="sa">اختيارات</span><span class="sc">3</span></div>
+<article class="q" id="q120">
+<div class="qhead"><span class="qnum">120</span><span class="star">★ ميد ترم</span></div>
+<p class="qtext" dir="ltr" lang="en">Who connected Boolean algebra to electrical switching circuits in 1937?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Konrad Zuse</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">George Stibitz</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Claude Shannon</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Herman Hollerith</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Claude Shannon</span></div>
+<div class="info"><div class="tag">المعلومة</div>
+<p class="ien" dir="ltr" lang="en">In his 1937 master’s thesis, Claude Shannon showed that Boolean algebra maps directly onto electrical relay (switching) circuits.</p>
+<p class="iar" dir="rtl" lang="ar">شانون هو اللي ربط الجبر البولياني بدوائر المفاتيح الكهربية سنة 1937.</p>
+</div>
+</div></article>
+<article class="q" id="q121">
+<div class="qhead"><span class="qnum">121</span><span class="bank">بنك الأسئلة 18</span></div>
+<p class="qtext" dir="ltr" lang="en">How did Boolean algebra help engineers design relay circuits?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">It measured contact travel in milliseconds</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">It determined how many holes fit on a census card</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">It replaced switches with printed numerical tables</span></li>
+<li class="opt correct" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">It gave them a systematic way to express logic with switches</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">D</b> <span class="en " dir="ltr" lang="en">It gave them a systematic way to express logic with switches</span></div>
+<div class="info"><div class="tag">المعلومة</div>
+<p class="ien" dir="ltr" lang="en">Shannon’s mapping joined abstract symbolic logic to physical circuit design, giving engineers a systematic way to express logic with switches.</p>
+<p class="iar" dir="rtl" lang="ar">فايدة الجبر البولياني: طريقة منظمة للتعبير عن المنطق بالمفاتيح.</p>
+</div>
+</div></article>
+<article class="q" id="q122">
+<div class="qhead"><span class="qnum">122</span><span class="bank">بنك الأسئلة 59</span></div>
+<p class="qtext" dir="ltr" lang="en">Who demonstrated the link between Boolean algebra and electrical switching circuits?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Claude Shannon</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">John Napier</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Herman Hollerith</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">George Stibitz</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Claude Shannon</span></div>
+<div class="info"><div class="tag">المعلومة</div>
+<p class="ien" dir="ltr" lang="en">Claude Shannon demonstrated the link between Boolean algebra and switching circuits. He is regarded as the father of digital circuit design theory and later founded Information Theory (1948).</p>
+<p class="iar" dir="rtl" lang="ar">الرابط بين الجبر البولياني ودوائر التوصيل = Claude Shannon.</p>
+</div>
+</div></article>
+<div class="seclbl"><span class="se">True or False</span><span class="sa">صح وغلط</span><span class="sc">1</span></div>
+<article class="q" id="q123">
+<div class="qhead"><span class="qnum">123</span><span class="bank">بنك الأسئلة 37</span></div>
+<p class="qtext" dir="ltr" lang="en">Claude Shannon showed how Boolean relationships could be represented with electrical switches.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+<div class="info"><div class="tag">المعلومة</div>
+<p class="ien" dir="ltr" lang="en">In Shannon’s work, electrical switches and the way they are connected represent logical values and the relationships between them.</p>
+<p class="iar" dir="rtl" lang="ar">العلاقات المنطقية ممكن تتمثل بمفاتيح كهربية.</p>
+</div>
+</div></article>
+</section>
+<section class="chapwrap" id="ch9">
+<div class="kicker">ثانيًا · خارج ملف الكتاب</div>
+<div class="chap">
+<h2>دوائر الـ relay والكروت المثقبة</h2>
+<div class="chen" dir="ltr" lang="en">Relay circuits and punched cards</div>
+<div class="cmeta"><span class="m">6 سؤال</span><span class="m">اختيارات 5</span><span class="m">صح وغلط 1</span></div>
+</div>
+<div class="seclbl"><span class="se">Multiple choice</span><span class="sa">اختيارات</span><span class="sc">5</span></div>
+<article class="q" id="q124">
+<div class="qhead"><span class="qnum">124</span><span class="star">★ ميد ترم</span></div>
+<p class="qtext" dir="ltr" lang="en">Which connection is used to build an AND gate with relay switches?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Parallel connection</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Series connection</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">A single normally closed contact</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">No electrical connection</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">Series connection</span></div>
+<div class="info"><div class="tag">المعلومة</div>
+<p class="ien" dir="ltr" lang="en">A relay is a switch controlled by an electromagnet. To build AND, two relay contacts are connected in series: current flows only when both are closed.</p>
+<p class="iar" dir="rtl" lang="ar">AND = توصيل على التوالي.</p>
+</div>
+</div></article>
+<article class="q" id="q125">
+<div class="qhead"><span class="qnum">125</span><span class="bank">بنك الأسئلة 9</span></div>
+<p class="qtext" dir="ltr" lang="en">In a parallel relay circuit implementing OR, when does current flow?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">When at least one switch closes</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Only when one switch opens the other</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Only when both switches are open</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Only when both switches close together</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">When at least one switch closes</span></div>
+<div class="info"><div class="tag">المعلومة</div>
+<p class="ien" dir="ltr" lang="en">To build OR, relay contacts are connected in parallel. Each switch gives its own path, so current flows when at least one of them closes.</p>
+<p class="iar" dir="rtl" lang="ar">OR = توصيل على التوازي.</p>
+</div>
+</div></article>
+<article class="q" id="q126">
+<div class="qhead"><span class="qnum">126</span><span class="bank">بنك الأسئلة 35</span></div>
+<p class="qtext" dir="ltr" lang="en">How were open and closed relay contacts mapped to binary values?</p>
+<ul class="opts">
+<li class="opt correct" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Open = 0 and closed = 1</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Open = 1 and closed = 0</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Both states = 0</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Both states = 1</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">A</b> <span class="en " dir="ltr" lang="en">Open = 0 and closed = 1</span></div>
+<div class="info"><div class="tag">المعلومة</div>
+<p class="ien" dir="ltr" lang="en">In relay logic, an open contact (no current path) stands for 0, and a closed contact (current can pass) stands for 1.</p>
+<p class="iar" dir="rtl" lang="ar">مفتوح = 0، مقفول = 1.</p>
+</div>
+</div></article>
+<article class="q" id="q127">
+<div class="qhead"><span class="qnum">127</span><span class="bank">بنك الأسئلة 38</span></div>
+<p class="qtext" dir="ltr" lang="en">What happened during summary printing in a punched-card system?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">Operators punched source data onto cards</span></li>
+<li class="opt" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">Counters added totals from card batches</span></li>
+<li class="opt correct" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">Print wheels produced the final reports</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">Sorters routed cards into pockets</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">C</b> <span class="en " dir="ltr" lang="en">Print wheels produced the final reports</span></div>
+<div class="info"><div class="tag">المعلومة</div>
+<p class="ien" dir="ltr" lang="en">Punched-card processing had stages: keypunching (turning source data into holes), sorting (routing cards into pockets), tabulating (counters adding totals from card batches), and summary printing, where print wheels produced the final reports.</p>
+<p class="iar" dir="rtl" lang="ar">الترتيب: تثقيب، فرز، جمع، طباعة التقارير.</p>
+</div>
+</div></article>
+<article class="q" id="q128">
+<div class="qhead"><span class="qnum">128</span><span class="bank">بنك الأسئلة 40</span></div>
+<p class="qtext" dir="ltr" lang="en">What happens when the coil is energized in a relay NOT circuit with normally closed contacts?</p>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">A</span><span class="en ot" dir="ltr" lang="en">The contact springs become a memory register</span></li>
+<li class="opt correct" data-k="B"><span class="k">B</span><span class="en ot" dir="ltr" lang="en">The contacts separate and break the circuit</span></li>
+<li class="opt" data-k="C"><span class="k">C</span><span class="en ot" dir="ltr" lang="en">The contacts stay closed and continue conducting</span></li>
+<li class="opt" data-k="D"><span class="k">D</span><span class="en ot" dir="ltr" lang="en">A second parallel path automatically closes</span></li>
+</ul>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">B</b> <span class="en " dir="ltr" lang="en">The contacts separate and break the circuit</span></div>
+<div class="info"><div class="tag">المعلومة</div>
+<p class="ien" dir="ltr" lang="en">A relay NOT circuit uses a normally closed contact. With the coil off, current passes. When the coil is energized, it pulls the armature, the contacts separate and the circuit breaks, so the output is the opposite of the input.</p>
+<p class="iar" dir="rtl" lang="ar">NOT = العكس: لما الملف يشتغل الدايرة تفتح.</p>
+</div>
+</div></article>
+<div class="seclbl"><span class="se">True or False</span><span class="sa">صح وغلط</span><span class="sc">1</span></div>
+<article class="q" id="q129">
+<div class="qhead"><span class="qnum">129</span><span class="bank">بنك الأسئلة 33</span></div>
+<p class="qtext" dir="ltr" lang="en">Electromechanical card sorters routed cards into physical pockets.</p>
+<div class="tf">
+<div class="opt correct" data-k="T"><span class="k">T</span></div>
+<div class="opt" data-k="F"><span class="k">F</span></div>
+</div>
+<button class="reveal" type="button" aria-expanded="false">اعرض الإجابة</button>
+<div class="ans" hidden>
+<div class="lbl">الإجابة الصحيحة</div>
+<div class="ansline"><b class="letter">T</b><span class="vd">صح</span></div>
+<div class="info"><div class="tag">المعلومة</div>
+<p class="ien" dir="ltr" lang="en">In the sorting stage, electromechanical card sorters read the punched holes and sent each card into a physical pocket according to its value.</p>
+<p class="iar" dir="rtl" lang="ar">ماكينة الفرز بتوزع الكروت على جيوب.</p>
+</div>
+</div></article>
+</section>
+<footer>الإجابات كلها من قسم «الإجابات النموذجية» في الملف الأصلي.<br>History of Computing – Study File · HUM152 · 129 سؤال</footer>
+</div>
+<a class="top" id="toTop" href="#top" aria-label="أعلى الصفحة">↑</a>
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.q'));
+  var cnt = document.getElementById('cnt');
+  function upd(){
+    var n = cards.filter(function(c){return c.classList.contains('on');}).length;
+    if(cnt) cnt.textContent = n + ' / ' + cards.length;
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button.reveal') : null;
+    if(!b) return;
+    var card = b.closest('.q');
+    var ans = card.querySelector('.ans');
+    var open = ans.hasAttribute('hidden');
+    if(open){ ans.removeAttribute('hidden'); card.classList.add('on'); }
+    else { ans.setAttribute('hidden',''); card.classList.remove('on'); }
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.textContent = open ? 'اخفي الإجابة' : 'اعرض الإجابة';
+    upd();
+  });
+  var sel = document.getElementById('jump');
+  if(sel){
+    sel.addEventListener('change', function(){
+      var v = sel.value;
+      if(v === 'top'){ window.scrollTo({top:0,behavior:'smooth'}); return; }
+      var el = document.getElementById(v);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+  var top = document.getElementById('toTop');
+  if(top){ top.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }); }
+  upd();
+})();
+</script>
+</body></html>
